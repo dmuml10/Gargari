@@ -86,3 +86,9 @@ The public site moves the event to its archive at the start time. The capacity i
 On the admin dashboard, find the workshop under **მომავალი ღონისძიებები** (upcoming events) or **წარსული ღონისძიებები** (past events). Choose **რედაქტირება** to edit its details, or **წაშლა** and confirm to remove it from the public schedule or archive. When rescheduling a past event for a future date, enter its price, capacity, and Google Forms responder link.
 
 Deleting an event removes its website listing. The Google Form and its responses remain in Google Forms.
+
+## Install on Android
+
+Open the public HTTPS site in Chrome, open the three-dot menu, and choose **Install and create shortcut → Install**. Some Chrome versions show **Add to Home screen → Install**. The installed app opens in its own window. [Chrome installation help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en)
+
+After an online visit, the homepage and previously loaded photos can open offline. Live event listings, registrations, and the admin dashboard require a connection.

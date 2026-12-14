@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#fff9ed">
   <meta name="description" content="ბაბუს გარგარი — საბავშვო სახელოსნო და გარგარის ბაღი სოფელ გალავანში, საგურამოს მახლობლად.">
   <title>ბაბუს გარგარი — საბავშვო სახელოსნო გალავანში</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preload" href="fonts/noto-sans-georgian.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <style>
@@ -186,5 +188,12 @@
   </footer>
 
   <script type="module" src="events.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(error => {
+        console.warn('Could not enable offline access.', error);
+      });
+    }
+  </script>
 </body>
 </html>

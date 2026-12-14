@@ -94,7 +94,7 @@ function renderEvents() {
     ? 'ამჟამად დაგეგმილი ღონისძიებები გამოქვეყნებული არ არის.'
     : 'არქივი ჯერ ცარიელია.';
   if (loadState === 'loading') message = 'ღონისძიებები იტვირთება…';
-  if (loadState === 'error') message = 'ღონისძიებების ჩატვირთვა ვერ მოხერხდა. განაახლეთ გვერდი ან დაგვიკავშირდით.';
+  if (loadState === 'error') message = 'ღონისძიებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და განაახლეთ გვერდი.';
   listings.replaceChildren(element('p', message, 'event-state'));
 }
 

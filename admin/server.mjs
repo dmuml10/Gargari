@@ -97,6 +97,11 @@ const files = {
   '/index.html': ['../index.html', html],
   '/events.js': ['../events.js', 'text/javascript; charset=utf-8'],
   '/event-data.js': ['../event-data.js', 'text/javascript; charset=utf-8'],
+  '/manifest.webmanifest': ['../manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
+  '/sw.js': ['../sw.js', 'text/javascript; charset=utf-8'],
+  '/icons/icon-192.png': ['../icons/icon-192.png', 'image/png'],
+  '/icons/icon-512.png': ['../icons/icon-512.png', 'image/png'],
+  '/icons/maskable-512.png': ['../icons/maskable-512.png', 'image/png'],
   '/fonts/fonts.css': ['../fonts/fonts.css', 'text/css; charset=utf-8'],
   '/fonts/noto-sans-georgian.ttf': ['../fonts/noto-sans-georgian.ttf', 'font/ttf'],
   '/admin/style.css': ['./style.css', 'text/css; charset=utf-8']
