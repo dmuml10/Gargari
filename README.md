@@ -38,6 +38,18 @@ sudo systemctl restart gargari.service
 
 Restart the service after pulling code updates or changing `.env`.
 
+### Serve the site through Cloudflare Tunnel
+
+Set the public HTTPS origin in the Lenovo's `.env` and restart `gargari.service`. For `gargari.fun`, use `GARGARI_ADMIN_ORIGIN=https://gargari.fun`.
+
+In the tunnel's published application route for `gargari.fun`, use `http://127.0.0.1:8084` as the service URL and set **Additional application settings → HTTP → HTTP Host Header** to `gargari.fun`. If you set `GARGARI_PORT`, use that port in the service URL. [Cloudflare origin settings](https://developers.cloudflare.com/tunnel/reference/origin-parameters/#httphostheader)
+
+If the app reports a hostname mismatch, test the origin directly on the Lenovo. Expect HTTP 200 when the service is running and has loaded the matching public hostname.
+
+```sh
+curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: gargari.fun' http://127.0.0.1:8084/
+```
+
 ## Publish the public site
 
 1. Push the site files and `events.json` to the repository’s publishing branch.
@@ -53,13 +65,13 @@ GARGARI_GITHUB_TOKEN="replace with your repository token"
 
 Commit only public event details to `events.json`. The admin reads and updates the branch’s copy directly. After a save, allow a few minutes for Pages to deploy and then check the Events section. The public site keeps serving the last deployed schedule when the Lenovo is offline.
 
-The admin server listens on loopback. To use it from another computer with SSH access to the Lenovo, forward port 8080 and open the same admin URL locally.
+With the default loopback configuration, you can use the admin panel from another computer with SSH access to the Lenovo. Forward port 8084 and open `http://127.0.0.1:8084/admin` locally.
 
 ```sh
-ssh -N -L 8080:127.0.0.1:8080 your-user@your-lenovo
+ssh -N -L 8084:127.0.0.1:8084 your-user@your-lenovo
 ```
 
-For admin access from a phone, you can place it behind an authenticated or private HTTPS reverse proxy on the Lenovo. Configure the proxy to pass its public `Host` header to `127.0.0.1:8080` and set `GARGARI_ADMIN_ORIGIN` to the exact HTTPS origin, for example `https://admin.example.com`. `GARGARI_PORT` changes the listening port if needed.
+For admin access from a phone, you can place it behind an authenticated or private HTTPS reverse proxy on the Lenovo. Configure the proxy to pass its public `Host` header to `127.0.0.1:8084` and set `GARGARI_ADMIN_ORIGIN` to the exact HTTPS origin, for example `https://admin.example.com`. `GARGARI_PORT` changes the listening port if needed.
 
 ## Add a workshop
 

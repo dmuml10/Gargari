@@ -70,10 +70,11 @@
     .event-details dt { font-size: .8rem; color: var(--muted); }
     .event-details dd { margin: 0; font-weight: 800; }
     .event-card .button { margin-top: auto; }
-    .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
-    .gallery a { display: block; overflow: hidden; border-radius: 20px; background: var(--peach); }
-    .gallery img { aspect-ratio: 4 / 5; height: 100%; object-position: center 67%; transition: transform .25s ease; }
-    .gallery a:hover img { transform: scale(1.04); }
+    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.6vw, 1rem); margin-top: 1.5rem; }
+    .gallery a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: clamp(.85rem, 2vw, 1.25rem); background: var(--peach); }
+    .gallery .gallery-feature { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+    .gallery img { position: absolute; inset: 0; height: 100%; }
+    .gallery-feature img { object-position: center 68%; }
     footer { background: var(--green); color: white; padding-block: 3.5rem; }
     .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .footer-grid p { margin-block: .8rem 1rem; }
@@ -87,12 +88,12 @@
       .hero { min-height: 0; border-radius: 24px; }
       .hero-copy { padding: 2rem 1.25rem; }
       .hero-art { aspect-ratio: 4 / 3; }
-      .gallery { grid-template-columns: 1fr 1fr; gap: .7rem; }
-      .gallery a:first-child { grid-column: 1 / -1; }
-      .gallery a:first-child img { aspect-ratio: 16 / 10; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery .gallery-feature { grid-row: auto; aspect-ratio: 5 / 4; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .gallery img { transition: none; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .gallery img { transition: transform .25s ease; }
+      .gallery a:hover img { transform: scale(1.035); }
     }
     @media (max-width: 420px) {
       nav { display: grid; grid-template-columns: repeat(2, auto); gap: 0 1.15rem; }
@@ -149,14 +150,20 @@
     <section class="wrap section" id="gallery">
       <h2>სივრცე ფოტოებში</h2>
       <div class="gallery">
-        <a href="photos/main.jpg">
-          <img loading="lazy" decoding="async" src="photos/main.jpg" alt="ქვიშის სათამაშო კუთხე ბაბუს გარგარის ბაღში">
+        <a class="gallery-feature" href="photos/3.jpeg">
+          <img loading="lazy" decoding="async" width="1536" height="2048" src="photos/3.jpeg" alt="სათამაშო ოთახის საერთო ხედი ნარინჯისფერი კარვით">
         </a>
-        <a href="photos/893e51f9-d623-47d3-bf0f-d80291b0ba5a.jpeg">
-          <img loading="lazy" decoding="async" src="photos/893e51f9-d623-47d3-bf0f-d80291b0ba5a.jpeg" alt="ხის სათამაშოები და სასრიალო">
+        <a href="photos/1.jpeg">
+          <img loading="lazy" decoding="async" width="1536" height="2048" src="photos/1.jpeg" alt="ნარინჯისფერი კარავი, საბავშვო მაგიდა და წიგნების თარო">
         </a>
-        <a href="photos/261d4fe4-2464-4562-be2b-06cdaea98f24.jpeg">
-          <img loading="lazy" decoding="async" src="photos/261d4fe4-2464-4562-be2b-06cdaea98f24.jpeg" alt="წიგნების კუთხე და ნარინჯისფერი კარავი">
+        <a href="photos/2.jpeg">
+          <img loading="lazy" decoding="async" width="1536" height="2048" src="photos/2.jpeg" alt="ხის სასრიალო და სათამაშოები საბავშვო ოთახში">
+        </a>
+        <a href="photos/4.jpeg">
+          <img loading="lazy" decoding="async" width="1536" height="2048" src="photos/4.jpeg" alt="სათამაშო სამზარეულო და თაროები ფანჯარასთან">
+        </a>
+        <a href="photos/5.jpeg">
+          <img loading="lazy" decoding="async" width="1536" height="2048" src="photos/5.jpeg" alt="სათამაშო ხალიჩა და დაბალი თარო სათამაშო ოთახში">
         </a>
       </div>
     </section>
