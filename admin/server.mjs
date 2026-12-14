@@ -1,9 +1,18 @@
+import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { parseEnv } from 'node:util';
 import { eventDateInput, googleFormUrl, isUpcoming } from '../event-data.js';
 import { adminPage, deleteEventPage, editEventPage, errorPage, loginPage } from './pages.mjs';
 import { createEventStore } from './store.mjs';
+
+const installService = process.argv[2] === '--install-service';
+const projectDirectory = new URL('../', import.meta.url);
+const config = installService
+  ? parseEnv(await readFile(new URL('.env', projectDirectory), 'utf8'))
+  : process.env;
 
 const {
   GARGARI_ADMIN_PASSWORD: password,
@@ -12,7 +21,7 @@ const {
   GARGARI_GITHUB_BRANCH: branch = 'main',
   GARGARI_PORT = '8080',
   GARGARI_ADMIN_ORIGIN: externalOrigin
-} = process.env;
+} = config;
 
 if (!password || password.length < 12 || password.length > 256) {
   throw new Error('Set GARGARI_ADMIN_PASSWORD to a password of 12–256 characters.');
@@ -27,6 +36,51 @@ const localOrigin = `http://127.0.0.1:${port}`;
 const adminOrigin = new URL(externalOrigin || localOrigin);
 if (externalOrigin && (adminOrigin.protocol !== 'https:' || adminOrigin.origin !== externalOrigin)) {
   throw new Error('GARGARI_ADMIN_ORIGIN must be an HTTPS origin without a path or trailing slash.');
+}
+
+function runCommand(command, args, input) {
+  const result = spawnSync(command, args, {
+    input,
+    stdio: input === undefined ? 'inherit' : ['pipe', 'ignore', 'inherit']
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`${[command, ...args].join(' ')} failed.`);
+}
+
+function installSystemdService() {
+  if (process.platform !== 'linux' || process.getuid() === 0) {
+    throw new Error('Run the installer on your Ubuntu server as the regular user who owns the site files.');
+  }
+  const workingDirectory = fileURLToPath(projectDirectory);
+  if (/[\r\n]/.test(workingDirectory + process.execPath)) {
+    throw new Error('The project directory and Node.js path must fit on one line.');
+  }
+  const unit = `[Unit]
+Description=Gargari website
+
+[Service]
+Type=exec
+User=${process.getuid()}
+WorkingDirectory=${workingDirectory.replaceAll('%', '%%')}
+ExecStart=${JSON.stringify(process.execPath.replaceAll('%', '%%'))} --env-file=.env admin/server.mjs
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+`;
+
+  runCommand('systemctl', ['show', '--property=Version', '--value']);
+  runCommand('sudo', ['tee', '/etc/systemd/system/gargari.service'], unit);
+  runCommand('sudo', ['systemctl', 'daemon-reload']);
+  runCommand('sudo', ['systemctl', 'enable', 'gargari.service']);
+  runCommand('sudo', ['systemctl', 'restart', 'gargari.service']);
+  runCommand('sudo', ['systemctl', 'status', 'gargari.service', '--no-pager']);
+}
+
+if (installService) {
+  installSystemdService();
+  process.exit(0);
 }
 
 const store = createEventStore(repository, branch, token);

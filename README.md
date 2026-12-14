@@ -20,6 +20,24 @@ node --env-file=.env admin/server.mjs
 
 Open `http://127.0.0.1:8080/` for the public preview or `http://127.0.0.1:8080/admin` to sign in. With only the password configured, the admin saves to the local `events.json`. Keep test events out of the live repository.
 
+## Start automatically on Ubuntu
+
+Keep the server's settings in `.env` in the repository root. Stop any foreground copy of the server with `Ctrl+C`, then run the installer as the regular Ubuntu user who owns the site files.
+
+```sh
+node admin/server.mjs --install-service
+```
+
+The installer uses `sudo` to write and enable `gargari.service`. It starts the service now and configures it to start at boot. Run the installer again if you move the repository or change the path to Node.js.
+
+```sh
+sudo systemctl status gargari.service --no-pager
+sudo journalctl -u gargari.service -n 50 --no-pager
+sudo systemctl restart gargari.service
+```
+
+Restart the service after pulling code updates or changing `.env`.
+
 ## Publish the public site
 
 1. Push the site files and `events.json` to the repository’s publishing branch.
