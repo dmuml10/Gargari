@@ -18,7 +18,7 @@ Start the server.
 node --env-file=.env admin/server.mjs
 ```
 
-Open `http://127.0.0.1:8080/` for the public preview or `http://127.0.0.1:8080/admin` to sign in. With only the password configured, the admin saves to the local `events.json`. Keep test events out of the live repository.
+Open `http://127.0.0.1:8084/` for the public preview or `http://127.0.0.1:8084/admin` to sign in. With only the password configured, the admin saves to the local `events.json`. Keep test events out of the live repository.
 
 ## Start automatically on Ubuntu
 

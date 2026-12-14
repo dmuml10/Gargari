@@ -19,7 +19,7 @@ const {
   GARGARI_GITHUB_REPOSITORY: repository,
   GARGARI_GITHUB_TOKEN: token,
   GARGARI_GITHUB_BRANCH: branch = 'main',
-  GARGARI_PORT = '8080',
+  GARGARI_PORT = '8084',
   GARGARI_ADMIN_ORIGIN: externalOrigin
 } = config;
 
