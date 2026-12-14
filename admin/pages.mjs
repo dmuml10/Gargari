@@ -69,7 +69,9 @@ function eventForm(values, { action, revision, requireDate, requireRegistration,
           <label>Google Forms-ის სარეგისტრაციო ბმული
             <input type="url" name="formUrl" placeholder="https://forms.gle/…" maxlength="2048" value="${escape(values.formUrl)}" ${registrationRequired}>
           </label>
-          <p class="hint">ფორმაში სავალდებულო ველებად დაამატეთ სახელი, ელფოსტა და ტელეფონი. მიეცით ნებისმიერ მსურველს ფორმის შევსების უფლება.</p>
+          <p class="hint">${revision
+            ? 'მომავალი ღონისძიებისთვის შეავსეთ ფასი, ადგილების რაოდენობა და სარეგისტრაციო ბმული.'
+            : 'ფორმაში სავალდებულო ველებად დაამატეთ სახელი, ელფოსტა და ტელეფონი. მიეცით ნებისმიერ მსურველს ფორმის შევსების უფლება.'}</p>
           <div class="actions">
             <button>${label}</button>
             ${revision ? '<a class="action quiet" href="/admin">გაუქმება</a>' : ''}
@@ -103,7 +105,9 @@ export function adminPage(events, values, { saved, deleted, error, listError, is
   const ordered = [...events].sort((a, b) => (Date.parse(a.startsAt) || 0) - (Date.parse(b.startsAt) || 0));
   const upcoming = ordered.filter(event => isUpcoming(event, now));
   const past = ordered.filter(event => !isUpcoming(event, now)).reverse();
-  const success = deleted ? 'ღონისძიება წაიშალა.' : 'ღონისძიება შენახულია.';
+  const success = deleted ? 'ღონისძიება წაიშალა.' : isRemote
+    ? 'ღონისძიება შენახულია.'
+    : 'ღონისძიება შენახულია ადგილობრივ საიტზე.';
 
   return page('ღონისძიებების მართვა', `
     ${saved || deleted ? `<p class="notice" role="status">${success}${isRemote

@@ -50,3 +50,9 @@ For admin access from a phone, you can place it behind an authenticated or priva
 3. In the admin panel, enter the title, description, start date and time in Tbilisi time, price in GEL (0 for free), total capacity, and responder link. Then publish.
 
 The public site moves the event to its archive at the start time. The capacity is displayed as the total number of places. Use the form’s Responses settings to close registration when the event fills up or registration ends.
+
+## Edit or delete a workshop
+
+On the admin dashboard, find the workshop under **მომავალი ღონისძიებები** (upcoming events) or **წარსული ღონისძიებები** (past events). Choose **რედაქტირება** to edit its details, or **წაშლა** and confirm to remove it from the public schedule or archive. When rescheduling a past event for a future date, enter its price, capacity, and Google Forms responder link.
+
+Deleting an event removes its website listing. The Google Form and its responses remain in Google Forms.

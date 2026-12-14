@@ -19,6 +19,7 @@ a { color: #285141; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .panel { padding: clamp(1rem, 3vw, 1.65rem); border-radius: 20px; border: 1px solid #dfdfcf; background: #fffdf7; }
 .panel.editor { max-width: 29rem; }
+.event-editor { max-width: 38rem; overflow-wrap: anywhere; }
 .editor { display: grid; gap: 1rem; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 label { display: grid; gap: .35rem; min-width: 0; font-weight: 600; }
@@ -35,7 +36,7 @@ input, textarea {
 }
 input[type="datetime-local"] { appearance: none; }
 textarea { resize: vertical; }
-button {
+button, .action {
   min-height: 44px;
   padding: .55rem 1.1rem;
   justify-self: start;
@@ -46,16 +47,25 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
-button:hover { background: #193d2f; }
+.action { display: inline-flex; align-items: center; text-decoration: none; }
+button:hover, .action:hover { background: #193d2f; }
 .quiet { background: transparent; color: #285141; }
 .quiet:hover { background: #edf1e4; }
+.danger, .danger-outline { border-color: #8a351d; }
+.danger { background: #8a351d; }
+.danger-outline { color: #8a351d; background: transparent; }
+.danger:hover { background: #672712; }
+.danger-outline:hover { background: #ffe3d6; }
 :focus-visible { outline: 3px solid #ac4f25; outline-offset: 3px; }
 .notice { margin-bottom: 1rem; padding: .85rem 1rem; border-radius: 12px; background: #edf1e4; }
 .error { background: #ffe3d6; color: #712f18; }
 .editor .notice { margin-bottom: 0; }
 .hint, .event-list span { color: #526253; font-size: .875rem; }
+.event-groups { display: grid; gap: 1rem; }
 .event-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .event-list li { display: grid; gap: .3rem; padding: .8rem 0; border-top: 1px solid #dfdfcf; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.event-list .actions, .confirm { margin-top: .65rem; }
 
 @media (max-width: 720px) {
   .layout { grid-template-columns: 1fr; }

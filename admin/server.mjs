@@ -1,8 +1,8 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { googleFormUrl } from '../event-data.js';
-import { adminPage, errorPage, loginPage } from './pages.mjs';
+import { eventDateInput, googleFormUrl, isUpcoming } from '../event-data.js';
+import { adminPage, deleteEventPage, editEventPage, errorPage, loginPage } from './pages.mjs';
 import { createEventStore } from './store.mjs';
 
 const {
@@ -88,24 +88,109 @@ async function readForm(request) {
   return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
-function eventFrom(values) {
+function valuesFrom(form) {
+  return Object.fromEntries(
+    ['id', 'title', 'description', 'startsAt', 'price', 'capacity', 'formUrl'].map(key =>
+      [key, (form.get(key) || '').trim()])
+  );
+}
+
+function eventFrom(values, existing) {
   const { id, title, description, price, capacity } = values;
   if (!title || title.length > 120 || !description || description.length > 1500) {
     throw new RequestError(422, 'შეიყვანეთ სათაური და აღწერა მითითებული სიგრძის ფარგლებში.');
   }
-  const startsAt = `${values.startsAt}:00+04:00`;
-  const localDate = new Date(`${values.startsAt}:00Z`);
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(values.startsAt) ||
-      !Number.isFinite(localDate.getTime()) || localDate.toISOString().slice(0, 16) !== values.startsAt ||
-      Date.parse(startsAt) <= Date.now()) {
+
+  const event = { ...existing, id: existing?.id ?? id, title, description };
+  if (!existing || values.startsAt !== eventDateInput(existing.startsAt)) {
+    const localDate = new Date(`${values.startsAt}:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(values.startsAt) ||
+        !Number.isFinite(localDate.getTime()) || localDate.toISOString().slice(0, 16) !== values.startsAt) {
+      throw new RequestError(422, 'მიუთითეთ თარიღი და დრო თბილისის დროით.');
+    }
+    event.startsAt = `${values.startsAt}:00+04:00`;
+    delete event.archived;
+    const duration = Date.parse(existing?.endsAt) - Date.parse(existing?.startsAt);
+    if (duration > 0) event.endsAt = new Date(Date.parse(event.startsAt) + duration).toISOString();
+    else delete event.endsAt;
+  }
+
+  const upcoming = isUpcoming(event, Date.now());
+  if (!existing && !upcoming) {
     throw new RequestError(422, 'მიუთითეთ მომავალი თარიღი და დრო თბილისის დროით.');
   }
-  if (!/^\d{1,5}(?:\.\d{1,2})?$/.test(price) || !/^[1-9]\d{0,3}$/.test(capacity)) {
-    throw new RequestError(422, 'მიუთითეთ ფასი (0–99 999,99 ₾) და ადგილების რაოდენობა (1–9 999).');
+  if ((upcoming || price) && !/^\d{1,5}(?:\.\d{1,2})?$/.test(price)) {
+    throw new RequestError(422, 'მიუთითეთ ფასი (0–99 999,99 ₾).');
+  }
+  if ((upcoming || capacity) && !/^[1-9]\d{0,3}$/.test(capacity)) {
+    throw new RequestError(422, 'მიუთითეთ ადგილების რაოდენობა (1–9 999).');
   }
   const formUrl = googleFormUrl(values.formUrl);
-  if (!formUrl) throw new RequestError(422, 'ჩასვით Google Forms-ის ფორმის შევსების ბმული.');
-  return { id, title, description, startsAt, price: Number(price), capacity: Number(capacity), formUrl };
+  if ((upcoming || values.formUrl) && !formUrl) {
+    throw new RequestError(422, 'ჩასვით Google Forms-ის ფორმის შევსების ბმული.');
+  }
+  if (price) event.price = Number(price);
+  else delete event.price;
+  if (capacity) event.capacity = Number(capacity);
+  else delete event.capacity;
+  if (formUrl) event.formUrl = formUrl;
+  else delete event.formUrl;
+  return event;
+}
+
+function eventRevision(event) {
+  return createHash('sha256').update(JSON.stringify(event)).digest('hex');
+}
+
+async function handleEventAction(request, response, id, deleting) {
+  const missing = 'ღონისძიება ვერ მოიძებნა.';
+  if (!id) return respond(response, 404, errorPage(missing));
+  if (request.method === 'GET') {
+    const event = (await store.list()).find(candidate => candidate.id === id);
+    if (!event) return respond(response, 404, errorPage(missing));
+    const revision = eventRevision(event);
+    const body = deleting
+      ? deleteEventPage(event, revision)
+      : editEventPage(event, { ...event, startsAt: eventDateInput(event.startsAt) }, revision);
+    return respond(response, 200, body);
+  }
+
+  const form = await readForm(request);
+  const revision = form.get('revision');
+  const values = valuesFrom(form);
+  let event;
+  try {
+    await store.change(deleting ? 'Delete workshop event' : 'Update workshop event', (events) => {
+      const index = events.findIndex(candidate => candidate.id === id);
+      event = events[index];
+      if (!event) {
+        if (deleting) return null;
+        throw new RequestError(404, missing);
+      }
+
+      const currentRevision = eventRevision(event);
+      const updated = deleting ? null : eventFrom(values, event);
+      if (updated && eventRevision(updated) === currentRevision) return null;
+      if (currentRevision !== revision) {
+        throw new RequestError(409, 'ღონისძიება უკვე შეიცვალა. გახსენით ხელახლა და გადაამოწმეთ მონაცემები.');
+      }
+      return deleting ? events.toSpliced(index, 1) : events.with(index, updated);
+    });
+    return redirect(response, deleting ? '/admin?deleted=1' : '/admin?saved=1');
+  } catch (error) {
+    if (error instanceof RequestError && error.status !== 422) {
+      return respond(response, error.status, errorPage(error.message));
+    }
+    if (!(error instanceof RequestError)) console.error('Could not change event:', error.message);
+    const message = error instanceof RequestError ? error.message
+      : 'ცვლილება ვერ შესრულდა. სცადეთ ხელახლა.';
+    const status = error instanceof RequestError ? error.status : 502;
+    if (!event) return respond(response, status, errorPage(message));
+    const body = deleting
+      ? deleteEventPage(event, revision, message)
+      : editEventPage(event, values, revision, message);
+    return respond(response, status, body);
+  }
 }
 
 async function showAdmin(response, { status = 200, values = { id: randomUUID() }, ...options } = {}) {
@@ -158,7 +243,10 @@ async function handle(request, response) {
 
   if (method === 'GET' && (path === '/admin' || path === '/admin/')) {
     if (!authenticated) return respond(response, 200, loginPage());
-    return showAdmin(response, { saved: url.searchParams.get('saved') === '1' });
+    return showAdmin(response, {
+      saved: url.searchParams.get('saved') === '1',
+      deleted: url.searchParams.get('deleted') === '1'
+    });
   }
   if (method === 'POST' && path.startsWith('/admin/') && request.headers.origin !== adminOrigin.origin) {
     return respond(response, 403, errorPage('ფორმა ადმინისტრირების გვერდიდან გააგზავნეთ.'));
@@ -192,16 +280,18 @@ async function handle(request, response) {
     response.setHeader('Set-Cookie', sessionCookie('', 0));
     return redirect(response, '/admin');
   }
+  if ((method === 'GET' || method === 'POST') && (path === '/admin/events/edit' || path === '/admin/events/delete')) {
+    if (!authenticated) return respond(response, 401, loginPage('ღონისძიების სამართავად შედით ანგარიშში.'));
+    return handleEventAction(request, response, url.searchParams.get('id'), path === '/admin/events/delete');
+  }
   if (method === 'POST' && path === '/admin/events') {
     if (!authenticated) return respond(response, 401, loginPage('ღონისძიების დასამატებლად შედით ანგარიშში.'));
-    const form = await readForm(request);
-    const values = Object.fromEntries(
-      ['id', 'title', 'description', 'startsAt', 'price', 'capacity', 'formUrl'].map(key =>
-        [key, (form.get(key) || '').trim()])
-    );
+    const values = valuesFrom(await readForm(request));
     if (!/^[a-f0-9-]{36}$/.test(values.id)) values.id = randomUUID();
     try {
-      await store.add(eventFrom(values));
+      const event = eventFrom(values);
+      await store.change('Publish workshop event', (events) =>
+        events.some(existing => existing.id === event.id) ? null : [...events, event]);
     } catch (error) {
       if (error instanceof RequestError) {
         return showAdmin(response, { status: error.status, values, error: error.message });
