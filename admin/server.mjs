@@ -99,6 +99,9 @@ const files = {
   '/event-data.js': ['../event-data.js', 'text/javascript; charset=utf-8'],
   '/manifest.webmanifest': ['../manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
   '/sw.js': ['../sw.js', 'text/javascript; charset=utf-8'],
+  '/manifest-admin.webmanifest': ['./manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
+  '/pwa-admin.js': ['./pwa.js', 'text/javascript; charset=utf-8'],
+  '/sw-admin.js': ['./sw.js', 'text/javascript; charset=utf-8'],
   '/icons/icon-192.png': ['../icons/icon-192.png', 'image/png'],
   '/icons/icon-512.png': ['../icons/icon-512.png', 'image/png'],
   '/icons/maskable-512.png': ['../icons/maskable-512.png', 'image/png'],
@@ -274,8 +277,8 @@ async function handle(request, response) {
     return respond(response, 403, errorPage('ჰოსტი არ ემთხვევა სერვერის მისამართს.'));
   }
 
-  if (path.startsWith('/admin')) {
-    response.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    response.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
   }
   if (method === 'GET' && Object.hasOwn(files, path)) {
     const [file, type] = files[path];

@@ -3,7 +3,7 @@ import { formatEventDate, formatEventPrice, isUpcoming } from '../event-data.js'
 const escapedCharacters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => escapedCharacters[character]);
 
-function page(title, contents, signedIn = false) {
+function page(title, contents, { signedIn = false, installable = true } = {}) {
   return `<!doctype html>
 <html lang="ka">
 <head>
@@ -11,6 +11,10 @@ function page(title, contents, signedIn = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>${title} · ბაბუს გარგარი</title>
+  ${installable ? `<meta name="theme-color" content="#fff9ed">
+  <link rel="manifest" href="/manifest-admin.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <script defer src="/pwa-admin.js"></script>` : ''}
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/admin/style.css">
 </head>
@@ -135,7 +139,7 @@ export function adminPage(events, values, { saved, deleted, error, listError, is
             ${eventList(past, 'არქივი ჯერ ცარიელია.')}
           </section>`}
       </div>
-    </div>`, true);
+    </div>`, { signedIn: true });
 }
 
 export function editEventPage(event, values, revision, error) {
@@ -148,7 +152,7 @@ export function editEventPage(event, values, revision, error) {
         requireRegistration: false,
         label: 'ცვლილებების შენახვა'
       })}
-    </section>`, true);
+    </section>`, { signedIn: true });
 }
 
 export function deleteEventPage(event, revision, error) {
@@ -162,9 +166,9 @@ export function deleteEventPage(event, revision, error) {
         <a class="action quiet" href="/admin">გაუქმება</a>
         <button class="danger">წაშლის დადასტურება</button>
       </form>
-    </section>`, true);
+    </section>`, { signedIn: true });
 }
 
 export function errorPage(message) {
-  return page('მოთხოვნის შეცდომა', `<p class="notice error">${escape(message)}</p><a href="/admin">ადმინისტრირების გვერდზე დაბრუნება</a>`);
+  return page('მოთხოვნის შეცდომა', `<p class="notice error">${escape(message)}</p><a href="/admin">ადმინისტრირების გვერდზე დაბრუნება</a>`, { installable: false });
 }

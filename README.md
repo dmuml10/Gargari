@@ -92,3 +92,5 @@ Deleting an event removes its website listing. The Google Form and its responses
 Open the public HTTPS site in Chrome, open the three-dot menu, and choose **Install and create shortcut → Install**. Some Chrome versions show **Add to Home screen → Install**. The installed app opens in its own window. [Chrome installation help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en)
 
 After an online visit, the homepage and previously loaded photos can open offline. Live event listings, registrations, and the admin dashboard require a connection.
+
+Open `/admin` on the HTTPS site and choose the same Chrome menu action to install the admin app. Its home-screen icon is named **ადმინი** and opens the dashboard or sign-in page. If Chrome skips the automatic prompt because the public app is already installed, open `/admin` in a regular Chrome tab and use the menu. [Chrome guidance for apps sharing a domain](https://web.dev/articles/building-multiple-pwas-on-the-same-domain#additional_challenges_for_overlapping_and_nested_paths)
