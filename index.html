@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ed">
+  <meta name="description" content="ბაბუს გარგარი — საბავშვო სახელოსნო და გარგარის ბაღი სოფელ გალავანში, საგურამოს მახლობლად.">
+  <title>ბაბუს გარგარი — საბავშვო სახელოსნო გალავანში</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap">
+  <style>
+    :root {
+      --paper: #fff9ed;
+      --white: #fffdf7;
+      --ink: #25352a;
+      --muted: #526253;
+      --green: #285141;
+      --orange: #f9ad72;
+      --peach: #ffdfc6;
+      --line: #dfdfcf;
+      font-family: "Noto Sans Georgian", "Sylfaen", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, figure, h1, h2, h3, p { margin: 0; }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #ac4f25; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -6rem; background: white; padding: .75rem; z-index: 2; }
+    .skip:focus { top: 1rem; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.35rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 900; text-decoration: none; white-space: nowrap; }
+    .fruit { position: relative; width: 28px; height: 25px; border-radius: 55% 48% 50% 48%; background: var(--orange); transform: rotate(-12deg); }
+    .fruit::before { content: ""; position: absolute; width: 15px; height: 8px; right: -1px; top: -5px; border-radius: 100% 0 100% 0; background: var(--green); }
+    nav { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a:hover, address a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 545px; background: var(--peach); border-radius: 36px; overflow: hidden; }
+    .hero-copy { display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: clamp(2rem, 5.6vw, 5rem); }
+    .hero-art { min-height: 100%; background: #63734d; }
+    .hero-art img { width: 100%; height: 100%; object-position: center 65%; }
+    .eyebrow { font-weight: 800; font-size: .875rem; color: var(--green); }
+    h1, h2, h3 { line-height: 1.23; text-wrap: balance; }
+    h1 { font-size: clamp(2.7rem, 6.8vw, 5.4rem); font-weight: 900; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 850; }
+    h3 { font-size: 1.25rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .65rem 1.1rem; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-weight: 800; text-align: center; }
+    .primary { background: var(--green); color: white; }
+    .primary:hover { background: #193d2f; }
+    .outline { background: transparent; color: var(--green); border-color: var(--green); }
+    .outline:hover { background: #eef2e6; }
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: start; }
+    .story p { max-width: 56ch; color: var(--muted); }
+    .events { background: #edf1e4; }
+    .heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); }
+    .switch button { min-height: 44px; padding: .45rem .9rem; border: none; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 700; }
+    .switch [aria-pressed="true"] { color: white; background: var(--green); }
+    .events-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+    .event-card { padding: 1.35rem; border: 1px solid var(--line); background: var(--white); border-radius: 22px; }
+    .event-card img { max-height: 320px; aspect-ratio: 4 / 3; object-position: center 62%; border-radius: 14px; margin-bottom: 1rem; }
+    .event-card p, .event-card time, .event-card button { margin-top: .65rem; }
+    .event-card time { display: block; color: var(--muted); }
+    .event-actions { margin-top: 1rem; }
+    .gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .gallery a { display: block; overflow: hidden; border-radius: 20px; background: var(--peach); }
+    .gallery img { aspect-ratio: 4 / 5; height: 100%; object-position: center 67%; transition: transform .25s ease; }
+    .gallery a:hover img { transform: scale(1.04); }
+    footer { background: var(--green); color: white; padding-block: 3.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-grid p { margin-block: .8rem 1rem; }
+    address { display: grid; gap: .65rem; font-style: normal; justify-items: start; }
+    .map { background: var(--orange); color: #233228; }
+    dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); border: 0; border-radius: 24px; padding: clamp(1.25rem, 4vw, 2rem); color: var(--ink); background: var(--white); }
+    dialog::backdrop { background: #20382bc4; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .dialog-head h2 { font-size: 1.6rem; }
+    .close { width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.4rem; }
+    form, label { display: grid; gap: .35rem; }
+    form { gap: 1rem; margin-top: 1rem; }
+    input { width: 100%; min-width: 0; min-height: 48px; padding: .65rem .8rem; border: 1px solid #8f998d; border-radius: 10px; background: white; color: var(--ink); }
+    .hint { color: var(--muted); font-size: .875rem; }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 28px); }
+      .top { align-items: start; flex-direction: column; gap: .3rem; padding-block: .9rem; }
+      nav { gap: 0 .9rem; }
+      .hero, .story, .footer-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 0; border-radius: 24px; }
+      .hero-copy { padding: 2rem 1.25rem; }
+      .hero-art { aspect-ratio: 4 / 3; }
+      .gallery { grid-template-columns: 1fr 1fr; gap: .7rem; }
+      .gallery a:first-child { grid-column: 1 / -1; }
+      .gallery a:first-child img { aspect-ratio: 16 / 10; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery img { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">შიგთავსზე გადასვლა</a>
+  <header class="wrap top">
+    <a class="brand" href="#top"><span class="fruit" aria-hidden="true"></span>ბაბუს გარგარი</a>
+    <nav aria-label="მთავარი მენიუ">
+      <a href="#story">ჩვენ შესახებ</a>
+      <a href="#events">ღონისძიებები</a>
+      <a href="#gallery">ფოტოები</a>
+      <a href="#visit">კონტაქტი</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">საბავშვო სახელოსნო · სოფელი გალავანი</p>
+        <h1 id="hero-title">ბაბუს<br>გარგარი</h1>
+        <p>ბაბუს გაშენებულ ბაღში ბავშვები თამაშობენ, ქმნიან და სახელოსნოებში ახალ რაღაცებს სწავლობენ.</p>
+        <a class="button primary" href="#events">ღონისძიებების ნახვა</a>
+      </div>
+      <div class="hero-art">
+        <img fetchpriority="high" width="1536" height="2048"
+          src="photos/main.png"
+          alt="ფერადი ალმებით მორთული გარგარის ბაღი">
+      </div>
+    </section>
+
+    <section class="wrap section story" id="story">
+      <h2>ბაბუს დარგული ხეების ქვეშ</h2>
+      <p>ჩვენს ეზოში გარგარის ბევრი ხე დგას. ისინი ბაბუმ დარგო და სახელიც აქედან მოდის. დღეს ამ ბაღში და მის გვერდით მოწყობილ სათამაშო სივრცეში ბავშვებს სახელოსნოებზე ვმასპინძლობთ.</p>
+    </section>
+
+    <section class="section events" id="events" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="events-title">ღონისძიებები</h2>
+          <div class="switch" role="group" aria-label="ღონისძიებების არჩევა">
+            <button type="button" id="upcoming" aria-pressed="true" aria-controls="listings">მომავალი</button>
+            <button type="button" id="past" aria-pressed="false" aria-controls="listings">წარსული</button>
+          </div>
+        </div>
+        <div class="events-list" id="listings" aria-live="polite">
+          <p class="event-card">ამჟამად დაგეგმილი ღონისძიებები გამოქვეყნებული არ არის.</p>
+        </div>
+        <div class="event-actions">
+          <button type="button" class="button outline" id="interest">მომავალი სახელოსნოების შესახებ შეტყობინება</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="gallery">
+      <h2>სივრცე ფოტოებში</h2>
+      <div class="gallery">
+        <a href="photos/7e0cec27-8ff3-4d56-a1e3-fde86cbf604b.jpeg">
+          <img loading="lazy" src="photos/7e0cec27-8ff3-4d56-a1e3-fde86cbf604b.jpeg" alt="ბაბუს გარგარის სათამაშო ოთახი">
+        </a>
+        <a href="photos/893e51f9-d623-47d3-bf0f-d80291b0ba5a.jpeg">
+          <img loading="lazy" src="photos/893e51f9-d623-47d3-bf0f-d80291b0ba5a.jpeg" alt="ხის სათამაშოები და სასრიალო">
+        </a>
+        <a href="photos/261d4fe4-2464-4562-be2b-06cdaea98f24.jpeg">
+          <img loading="lazy" src="photos/261d4fe4-2464-4562-be2b-06cdaea98f24.jpeg" alt="წიგნების კუთხე და ნარინჯისფერი კარავი">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="visit">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>გვეწვიეთ გალავანში</h2>
+        <p>სოფელი გალავანი, საგურამოს ცენტრიდან 5 კმ-ში.</p>
+        <a class="button map" href="https://maps.app.goo.gl/9zEb8zWwdTwcmct36">რუკაზე ნახვა</a>
+      </div>
+      <address>
+        <a href="tel:+995551315863">+995 551 315 863</a>
+        <a href="mailto:info@gargari.fun">info@gargari.fun</a>
+        <a href="https://www.instagram.com/grandpas.apricot/">Instagram · @grandpas.apricot</a>
+      </address>
+    </div>
+  </footer>
+
+  <dialog id="registration" aria-labelledby="registration-title" aria-describedby="event-label">
+    <div class="dialog-head">
+      <h2 id="registration-title">მონაწილეობის მოთხოვნა</h2>
+      <button class="close" id="close-form" type="button" aria-label="დახურვა">×</button>
+    </div>
+    <p id="event-label"></p>
+    <form id="registration-form">
+      <label>მშობლის სახელი და გვარი
+        <input name="name" autocomplete="name" maxlength="100" required autofocus>
+      </label>
+      <label>ელფოსტა
+        <input name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>ტელეფონი
+        <input name="phone" type="tel" autocomplete="tel" minlength="7" maxlength="30" required>
+      </label>
+      <p class="hint">ღილაკი გახსნის მომზადებულ წერილს თქვენს ელფოსტის აპში. მოთხოვნის გასაგზავნად წერილი იქიდან გაგზავნეთ.</p>
+      <button class="button primary" type="submit">წერილის გახსნა</button>
+    </form>
+  </dialog>
+
+  <script>
+    // Add confirmed events with a title, description, and startsAt timestamp.
+    // Use ISO 8601 timestamps with +04:00. An optional endsAt controls archiving.
+    const events = [
+      {
+        title: 'დღესასწაული ბაღში',
+        description: 'ფერადი მოსართავები, ტორტი და ოჯახური შეკრება გარგარის ხეების ქვეშ.',
+        archived: true,
+        photo: 'photos/2f8ec079-debd-4ece-b252-a2bf8b4e52e4.jpeg',
+        alt: 'ოჯახური დღესასწაული გარგარის ბაღში'
+      }
+    ];
+
+    const listings = document.querySelector('#listings');
+    const upcoming = document.querySelector('#upcoming');
+    const past = document.querySelector('#past');
+    const dialog = document.querySelector('#registration');
+    const form = document.querySelector('#registration-form');
+    const eventLabel = document.querySelector('#event-label');
+    const dateFormat = new Intl.DateTimeFormat('ka-GE', {
+      dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Tbilisi'
+    });
+    let selectedEvent = null;
+
+    function isUpcoming(event, now) {
+      return !event.archived && Date.parse(event.endsAt || event.startsAt) > now;
+    }
+
+    function openForm(event = null) {
+      if (event && !isUpcoming(event, Date.now())) {
+        renderEvents(true);
+        return;
+      }
+      selectedEvent = event;
+      eventLabel.textContent = event
+        ? event.title + ' · ' + dateFormat.format(new Date(event.startsAt))
+        : 'დაგვიტოვეთ საკონტაქტო ინფორმაცია მომავალი სახელოსნოების შესახებ შესატყობად.';
+      dialog.showModal();
+    }
+
+    function renderEvents(showUpcoming) {
+      upcoming.setAttribute('aria-pressed', String(showUpcoming));
+      past.setAttribute('aria-pressed', String(!showUpcoming));
+      const now = Date.now();
+      const shown = events
+        .filter(event => isUpcoming(event, now) === showUpcoming)
+        .sort((a, b) => {
+          const difference = (Date.parse(a.startsAt) || 0) - (Date.parse(b.startsAt) || 0);
+          return showUpcoming ? difference : -difference;
+        });
+
+      listings.replaceChildren();
+      if (shown.length === 0) {
+        const message = document.createElement('p');
+        message.className = 'event-card';
+        message.textContent = showUpcoming
+          ? 'ამჟამად დაგეგმილი ღონისძიებები გამოქვეყნებული არ არის.'
+          : 'არქივი ჯერ ცარიელია.';
+        listings.append(message);
+        return;
+      }
+
+      for (const event of shown) {
+        const card = document.createElement('article');
+        card.className = 'event-card';
+
+        if (event.photo) {
+          const img = new Image();
+          img.src = event.photo;
+          img.alt = event.alt || '';
+          img.loading = 'lazy';
+          card.append(img);
+        }
+
+        const title = document.createElement('h3');
+        title.textContent = event.title;
+        card.append(title);
+
+        if (event.startsAt) {
+          const time = document.createElement('time');
+          time.dateTime = event.startsAt;
+          time.textContent = dateFormat.format(new Date(event.startsAt));
+          card.append(time);
+        }
+
+        const description = document.createElement('p');
+        description.textContent = event.description;
+        card.append(description);
+
+        if (showUpcoming) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'button primary';
+          button.textContent = 'ჩაწერა';
+          button.addEventListener('click', () => openForm(event));
+          card.append(button);
+        }
+        listings.append(card);
+      }
+    }
