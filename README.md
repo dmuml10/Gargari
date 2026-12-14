@@ -1,0 +1,52 @@
+# ბაბუს გარგარი
+
+The Georgian public site runs on GitHub Pages. The admin server runs on the Lenovo mini PC and publishes event details to the repository. Google Forms receives the registration responses.
+
+## Preview on the Lenovo
+
+Install Node.js 22 or newer. The server uses Node’s built-in modules.
+
+From the repository root, create a local `.env` containing the following line, with a unique password of at least 12 characters.
+
+```dotenv
+GARGARI_ADMIN_PASSWORD="replace with your own password"
+```
+
+Start the server.
+
+```sh
+node --env-file=.env admin/server.mjs
+```
+
+Open `http://127.0.0.1:8080/` for the public preview or `http://127.0.0.1:8080/admin` to sign in. With only the password configured, the admin saves to the local `events.json`. Keep test events out of the live repository.
+
+## Publish the public site
+
+1. Push the site files and `events.json` to the repository’s publishing branch.
+2. In the repository’s **Settings → Pages**, select **Deploy from a branch**, then choose the publishing branch and **/(root)**. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+3. Create a fine-grained personal access token for this repository with **Contents: Read and write**. Use an account allowed to commit to the publishing branch. [GitHub Contents API permissions](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)
+4. Add the following values to the Lenovo’s local `.env` and restart the server. Use the same branch selected in Pages settings.
+
+```dotenv
+GARGARI_GITHUB_REPOSITORY="owner/repository"
+GARGARI_GITHUB_BRANCH="main"
+GARGARI_GITHUB_TOKEN="replace with your repository token"
+```
+
+Commit only public event details to `events.json`. The admin reads and updates the branch’s copy directly. After a save, allow a few minutes for Pages to deploy and then check the Events section. The public site keeps serving the last deployed schedule when the Lenovo is offline.
+
+The admin server listens on loopback. To use it from another computer with SSH access to the Lenovo, forward port 8080 and open the same admin URL locally.
+
+```sh
+ssh -N -L 8080:127.0.0.1:8080 your-user@your-lenovo
+```
+
+For admin access from a phone, you can place it behind an authenticated or private HTTPS reverse proxy on the Lenovo. Configure the proxy to pass its public `Host` header to `127.0.0.1:8080` and set `GARGARI_ADMIN_ORIGIN` to the exact HTTPS origin, for example `https://admin.example.com`. `GARGARI_PORT` changes the listening port if needed.
+
+## Add a workshop
+
+1. Create a Georgian Google Form and make the participant’s contact name, email, and phone required. Choose **Responder input** for email collection or make a required email question. Leave **Limit to 1 response** off and keep response summaries private. [Google Forms response settings](https://support.google.com/docs/answer/139706)
+2. Publish the form for **Anyone with the link**, copy the **responder** link, and check that it opens while signed out. [Google Forms publishing and sharing](https://support.google.com/docs/answer/2839588)
+3. In the admin panel, enter the title, description, start date and time in Tbilisi time, price in GEL (0 for free), total capacity, and responder link. Then publish.
+
+The public site moves the event to its archive at the start time. The capacity is displayed as the total number of places. Use the form’s Responses settings to close registration when the event fills up or registration ends.

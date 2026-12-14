@@ -1,0 +1,66 @@
+:root {
+  color: #25352a;
+  background: #fff9ed;
+  font-family: "Noto Sans Georgian", "Sylfaen", sans-serif;
+  line-height: 1.55;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+header, main { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.25rem; }
+header a { font-weight: 800; text-decoration: none; }
+main { padding-block: clamp(1rem, 5vw, 3rem) 4rem; }
+h1, h2 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(1.65rem, 4.5vw, 2.75rem); margin: 0 0 1.5rem; }
+h2 { font-size: clamp(1.05rem, 2.3vw, 1.4rem); margin: 0 0 1rem; }
+p { margin: 0; }
+a { color: #285141; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.panel { padding: clamp(1rem, 3vw, 1.65rem); border-radius: 20px; border: 1px solid #dfdfcf; background: #fffdf7; }
+.panel.editor { max-width: 29rem; }
+.editor { display: grid; gap: 1rem; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+label { display: grid; gap: .35rem; min-width: 0; font-weight: 600; }
+input, textarea, button { font: inherit; }
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .55rem .7rem;
+  border: 1px solid #899588;
+  border-radius: 10px;
+  color: inherit;
+  background: white;
+}
+input[type="datetime-local"] { appearance: none; }
+textarea { resize: vertical; }
+button {
+  min-height: 44px;
+  padding: .55rem 1.1rem;
+  justify-self: start;
+  border: 1px solid #285141;
+  border-radius: 999px;
+  background: #285141;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #193d2f; }
+.quiet { background: transparent; color: #285141; }
+.quiet:hover { background: #edf1e4; }
+:focus-visible { outline: 3px solid #ac4f25; outline-offset: 3px; }
+.notice { margin-bottom: 1rem; padding: .85rem 1rem; border-radius: 12px; background: #edf1e4; }
+.error { background: #ffe3d6; color: #712f18; }
+.editor .notice { margin-bottom: 0; }
+.hint, .event-list span { color: #526253; font-size: .875rem; }
+.event-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.event-list li { display: grid; gap: .3rem; padding: .8rem 0; border-top: 1px solid #dfdfcf; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 365px) {
+  .fields { grid-template-columns: 1fr; }
+}

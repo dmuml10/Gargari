@@ -1,0 +1,6 @@
+exclude:
+  - admin
+  - README.md
+  - specs.md
+  - main.png
+  - package.json

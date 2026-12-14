@@ -1,0 +1,19 @@
+[
+  {
+    "id": "garden-celebration",
+    "title": "დღესასწაული ბაღში",
+    "description": "ფერადი მოსართავები, ტორტი და ოჯახური შეკრება გარგარის ხეების ქვეშ.",
+    "archived": true,
+    "photo": "photos/2f8ec079-debd-4ece-b252-a2bf8b4e52e4.jpeg",
+    "alt": "ოჯახური დღესასწაული გარგარის ბაღში"
+  },
+  {
+    "id": "5ad382a4-8307-4999-ad4b-acc440e23c54",
+    "title": "სატესტი",
+    "description": "ორცხობილების გამოცხობა",
+    "startsAt": "2026-12-20T13:57:00+04:00",
+    "price": 40,
+    "capacity": 6,
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdhFz_-drjMa-RS5JkDzXRY4mbYDKKQ1Px3NwDGvMQJyDmzBA/viewform?usp=publish-editor"
+  }
+]
